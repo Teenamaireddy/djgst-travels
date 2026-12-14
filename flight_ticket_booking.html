@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <script type="module" src="djgst-ai.js"></script>
   <script type="module" src="common.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X9EHE5FE8K"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -71,7 +72,8 @@
     .btn-next,.btn-back{border:0;padding:13px 22px;border-radius:30px;font-weight:bold;cursor:pointer;font-size:1rem}
     .btn-next{background:var(--accent);color:white}.btn-back{background:#e0e0e0;color:#333}
     .hidden{display:none!important}
-    @media(max-width:520px){.section{padding:18px}.route-grid{grid-template-columns:1fr 42px 1fr;gap:6px}.swap-btn{width:40px;height:40px}.flight-card{padding:12px}.footer-bar{padding:10px 3%}.btn-next,.btn-back{padding:12px 16px}.seat-grid{gap:5px;padding:10px}.seat{width:27px;height:27px}}
+    .route-stack{display:grid;grid-template-columns:1fr;gap:8px;margin:18px 0 22px}.route-field{background:#f8faff;border:1px solid #e2e9f5;border-radius:14px;padding:12px 14px}.route-field label{color:#344563;font-size:.9rem}.route-field input{border:0!important;background:transparent!important;padding:8px 0!important;font-size:1rem!important;outline:none}.route-field input:focus{box-shadow:none}.route-swap-row{display:flex;justify-content:center;align-items:center;height:8px;position:relative;z-index:1}.route-swap-row .swap-btn{margin:0;width:42px;height:42px;box-shadow:0 3px 10px #00000012}.route-field .hint{margin-top:2px}.pay-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.pay-choice{border:2px solid #e3e8f0;background:#fff;border-radius:15px;padding:17px 12px;text-align:center;cursor:pointer;min-height:112px;color:#26364d}.pay-choice.active{border-color:var(--primary);background:#f1f6ff;box-shadow:0 4px 14px #00308714}.pay-choice .pay-icon{font-size:1.8rem;display:block;margin-bottom:7px}.pay-choice small{display:block;color:#667085;font-weight:400;margin-top:5px}.payment-panel{border:1px solid #e5eaf1;border-radius:15px;padding:18px;margin-top:12px;text-align:center;background:#fbfcff}.qr-box{display:flex;justify-content:center;align-items:center;min-height:220px;margin:12px auto}.qr-box canvas,.qr-box img{max-width:100%;height:auto!important}.qr-placeholder{width:190px;height:190px;border:10px solid #fff;outline:1px solid #d9e0ea;border-radius:8px;background:repeating-conic-gradient(#26364d 0% 25%,#fff 0% 50%) 50% / 18px 18px;display:flex;align-items:center;justify-content:center}.qr-placeholder span{background:#fff;padding:8px;border-radius:6px;font-weight:800;color:#9b2c20;font-size:.8rem}.pay-amount{font-size:2rem;font-weight:850;color:var(--primary);margin:10px 0}.pay-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.pay-actions button{width:100%}.payment-status-note{background:#fff8e8;border:1px solid #f2d28a;color:#684b00;border-radius:12px;padding:12px;text-align:left;font-size:.88rem;margin-top:16px}.secondary-btn{border:1px solid #ccd5e5;background:#fff;color:#243b63;border-radius:30px;padding:12px 16px;font-weight:700;cursor:pointer}.small-label{font-size:.8rem;color:#667085}.hidden{display:none!important}
+    @media(max-width:520px){.section{padding:18px}.route-grid{grid-template-columns:1fr 42px 1fr;gap:6px}.swap-btn{width:40px;height:40px}.pay-choice-grid{gap:8px}.pay-choice{padding:14px 8px}.pay-actions{grid-template-columns:1fr}.flight-card{padding:12px}.footer-bar{padding:10px 3%}.btn-next,.btn-back{padding:12px 16px}.seat-grid{gap:5px;padding:10px}.seat{width:27px;height:27px}}
     @media print{.footer-bar,button,.demo-note{display:none!important}.section{display:block!important;box-shadow:none}.container{margin:0;max-width:100%}}
   </style>
 </head>
@@ -85,10 +87,10 @@
       <div class="form-group"><label for="userNameInput">Passenger Name</label><input type="text" id="userNameInput" placeholder="Enter full name" autocomplete="name"></div>
       <div class="form-group"><label for="userEmailInput">Email ID</label><input type="email" id="userEmailInput" placeholder="Enter email address" autocomplete="email"></div>
     </div>
-    <div class="route-grid">
-      <div class="form-group"><label for="fromLoc">From airport</label><input id="fromLoc" list="airportOptions" placeholder="Search city, airport or code" value="Rajiv Gandhi International Airport — Hyderabad (HYD)" autocomplete="off"><div class="hint">Type a city, airport name or 3-letter code.</div></div>
-      <button class="swap-btn" type="button" onclick="swapAirports()" aria-label="Swap departure and destination" title="Swap airports">⇄</button>
-      <div class="form-group"><label for="toLoc">To airport</label><input id="toLoc" list="airportOptions" placeholder="Search city, airport or code" value="Chhatrapati Shivaji Maharaj International Airport — Mumbai (BOM)" autocomplete="off"></div>
+    <div class="route-stack">
+      <div class="route-field"><label for="fromLoc">FROM AIRPORT</label><input id="fromLoc" list="airportOptions" placeholder="Search city, airport or code" value="Rajiv Gandhi International Airport — Hyderabad (HYD)" autocomplete="off"><div class="hint">Departure city, airport name or IATA code</div></div>
+      <div class="route-swap-row"><button class="swap-btn" type="button" onclick="swapAirports()" aria-label="Swap departure and destination" title="Swap airports">⇅</button></div>
+      <div class="route-field"><label for="toLoc">TO AIRPORT</label><input id="toLoc" list="airportOptions" placeholder="Search city, airport or code" value="Chhatrapati Shivaji Maharaj International Airport — Mumbai (BOM)" autocomplete="off"><div class="hint">Destination city, airport name or IATA code</div></div>
     </div>
     <datalist id="airportOptions"></datalist>
     <div class="form-group"><label for="travelDate">Date of Journey</label><input type="date" id="travelDate"></div>
@@ -123,21 +125,34 @@
   </div>
 
   <div id="step3" class="section">
-    <h2>UPI Payment</h2>
-    <p class="subtitle">Pay using any UPI app installed on your device.</p>
-    <div class="method-box" style="cursor:default">📲 UPI • PhonePe • Google Pay • Paytm • Other UPI apps</div>
-    <div class="demo-note">Your UPI app will show the merchant name and exact amount before you approve. Only pay after DJGST has a verified merchant UPI ID and an active merchant account. Flight details and fares on this page are still sample data.</div>
-    <button class="btn-next" style="width:100%;margin-top:20px" onclick="goToPaymentStage()">Continue to UPI Payment</button>
+    <h2>Choose Payment Method</h2>
+    <p class="subtitle">Choose how you want to pay with UPI.</p>
+    <div class="pay-choice-grid">
+      <button type="button" class="pay-choice active" id="chooseQR" onclick="selectPaymentMode('QR')"><span class="pay-icon">▦</span><strong>Scan QR Code</strong><small>Use another phone</small></button>
+      <button type="button" class="pay-choice" id="chooseApp" onclick="selectPaymentMode('APP')"><span class="pay-icon">📱</span><strong>Open UPI App</strong><small>Pay on this device</small></button>
+    </div>
+    <div class="demo-note">Payment options are shown for preview. Only use a verified DJGST merchant UPI ID. Sample flight fares are not live airline prices.</div>
+    <div style="display:flex;gap:10px;margin-top:18px"><button class="btn-back" style="flex:1" onclick="goBack()">Back</button><button class="btn-next" style="flex:2" onclick="goToPaymentStage()">Continue</button></div>
   </div>
 
   <div id="step4" class="section" style="text-align:center">
     <h2>Complete UPI Payment</h2>
-    <p>Amount to pay</p>
-    <div style="font-size:2rem;font-weight:800;color:var(--primary);margin:12px 0">₹<span id="upiAmount">0</span></div>
-    <p style="font-size:.85rem;color:#667085">Payment reference: <strong id="upiReference"></strong></p>
-    <button class="btn-next" id="openUPIBtn" style="width:100%;margin-top:16px;background:#5f259f" onclick="openUPIApp()">Open UPI App</button>
-    <div class="demo-note" style="text-align:left">After the UPI app opens, check the merchant name and amount carefully. Approve only if both are correct. Returning to this page does NOT confirm payment. DJGST must verify the payment in the merchant account before any real ticket can be issued.</div>
-    <button class="btn-back" style="width:100%;margin-top:8px" onclick="backToPaymentOptions()">Back</button>
+    <p class="subtitle">Review the amount and payment destination.</p>
+    <div class="small-label">TOTAL AMOUNT</div>
+    <div class="pay-amount">₹<span id="upiAmount">0.00</span></div>
+    <p class="small-label">Payment reference: <strong id="upiReference"></strong></p>
+    <div id="qrPaymentPanel" class="payment-panel">
+      <strong>Scan this QR using any UPI app</strong>
+      <div class="qr-box" id="qrBox"><div class="qr-placeholder"><span>DEMO QR<br>NOT PAYABLE</span></div></div>
+      <div id="qrCaption" class="small-label">A real payment QR will appear after the verified merchant UPI ID is configured.</div>
+    </div>
+    <div id="appPaymentPanel" class="payment-panel hidden">
+      <div style="font-size:2.4rem">📲</div><strong>Pay using any UPI app on this device</strong>
+      <p class="small-label">Your device may show a list of supported UPI apps.</p>
+      <button class="btn-next" id="openUPIBtn" style="width:100%;margin-top:12px;background:#5f259f" onclick="openUPIApp()">Open UPI App</button>
+    </div>
+    <div class="payment-status-note"><strong>Important:</strong> The QR preview is deliberately non-payable until a verified merchant UPI ID is entered. Returning from a UPI app or pressing a button cannot confirm payment. A secure merchant-side verification service is required before issuing a real ticket.</div>
+    <button class="secondary-btn" style="width:100%;margin-top:14px" onclick="backToPaymentOptions()">Back to payment options</button>
   </div>
 
   <div id="stepLoading" class="section" style="text-align:center"><h2>Preparing preview...</h2><p>Please wait.</p><div style="height:10px;background:#eee;border-radius:10px;overflow:hidden"><div id="pBar" style="height:100%;width:0;background:var(--primary)"></div></div><b id="loadPercent">0%</b></div>
@@ -178,14 +193,16 @@ airports.forEach(a=>{const o=document.createElement('option');o.value=`${a[0]} �
 function getAirport(value){const v=value.trim().toLowerCase();return airports.find(a=>`${a[0]} — ${a[1]} (${a[2]})`.toLowerCase()===v||a[2].toLowerCase()===v||a[1].toLowerCase()===v||a[0].toLowerCase()===v)}
 function validateRoute(){const from=getAirport(document.getElementById('fromLoc').value),to=getAirport(document.getElementById('toLoc').value);if(!from){alert('Choose a departure airport from the suggestions.');return false}if(!to){alert('Choose a destination airport from the suggestions.');return false}if(from[2]===to[2]){alert('Departure and destination airports must be different.');return false}return {from,to}}
 function swapAirports(){const f=document.getElementById('fromLoc'),t=document.getElementById('toLoc'),v=f.value;f.value=t.value;t.value=v}
+document.getElementById('seatInput').addEventListener('change',()=>{const n=Number(document.getElementById('seatInput').value);if(!Number.isInteger(n)||n<1||n>6){alert('Choose between 1 and 6 seats.');document.getElementById('seatInput').value=1;return;}if(fName){const base=fName==='DJGST Demo 402'?5400:7200;fBasePrice=base*n;initSeatMap();document.querySelectorAll('.flight-card').forEach(c=>c.classList.toggle('selected-flight',c.textContent.includes(fName)));updatePrice();}});
 document.getElementById('travelDate').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 
 let currentStep=1,fBasePrice=0,aPrice=0,sPrice=0,fName='',selectedSeats=[];
 let currentPaymentRef='';
+let selectedPaymentMode='QR';
 
 // Replace this placeholder with the verified DJGST merchant UPI ID before using payments.
 const PAYMENT_CONFIG={
-  merchantUPI:'YOUR_VERIFIED_MERCHANT_UPI_ID',
+  merchantUPI:'YOUR_VERIFIED_MERCHANT_UPI_ID', // Replace only with DJGST's verified merchant UPI ID
   merchantName:'DJGST Travels'
 };
 function selectFlight(card,price,name){const n=Number(document.getElementById('seatInput').value);if(!Number.isInteger(n)||n<1||n>6)return alert('Choose between 1 and 6 seats.');if(!validateRoute())return;document.querySelectorAll('.flight-card').forEach(x=>x.classList.remove('selected-flight'));card.classList.add('selected-flight');fBasePrice=price*n;fName=name;updatePrice();initSeatMap()}
@@ -193,19 +210,19 @@ function initSeatMap(){const map=document.getElementById('seatMap'),req=Number(d
 function toggleSeat(el,id,price){if(el.classList.contains('occupied'))return;const req=Number(document.getElementById('seatInput').value);if(el.classList.contains('selected-seat')){el.classList.remove('selected-seat');selectedSeats=selectedSeats.filter(x=>x!==id);sPrice-=price}else{if(selectedSeats.length>=req)return alert(`You can select only ${req} seats.`);el.classList.add('selected-seat');selectedSeats.push(id);sPrice+=price}updatePrice()}
 function toggleAmenity(card,price){card.classList.toggle('selected');aPrice+=card.classList.contains('selected')?price:-price;updatePrice()}
 function updatePrice(){document.getElementById('mainP').textContent='₹'+(fBasePrice+aPrice+sPrice).toLocaleString('en-IN')}
-function createUPILink(){
+function createUPILink(showAlert=true){
   const merchantUPI=PAYMENT_CONFIG.merchantUPI.trim();
   if(!merchantUPI||merchantUPI==='YOUR_VERIFIED_MERCHANT_UPI_ID'){
-    alert('DJGST merchant UPI ID is not configured yet. Do not make a payment.');
+    if(showAlert) alert('DJGST merchant UPI ID is not configured yet. Do not make a payment.');
     return null;
   }
   if(!/^[A-Za-z0-9._-]{2,256}@[A-Za-z0-9.-]{2,64}$/.test(merchantUPI)){
-    alert('The DJGST merchant UPI ID format looks incorrect.');
+    if(showAlert) alert('The DJGST merchant UPI ID format looks incorrect.');
     return null;
   }
   const amount=fBasePrice+aPrice+sPrice;
   if(!Number.isFinite(amount)||amount<=0){
-    alert('Please check the booking amount before paying.');
+    if(showAlert) alert('Please check the booking amount before paying.');
     return null;
   }
   if(!currentPaymentRef){currentPaymentRef='DJGST'+Date.now();}
@@ -219,10 +236,34 @@ function createUPILink(){
   });
   return 'upi://pay?'+params.toString();
 }
+function selectPaymentMode(mode){
+  selectedPaymentMode=mode;
+  document.getElementById('chooseQR').classList.toggle('active',mode==='QR');
+  document.getElementById('chooseApp').classList.toggle('active',mode==='APP');
+}
+function renderPaymentQR(){
+  const box=document.getElementById('qrBox');
+  const caption=document.getElementById('qrCaption');
+  box.innerHTML='';
+  const upiLink=createUPILink(false);
+  if(!upiLink){
+    const mock=document.createElement('div');mock.className='qr-placeholder';mock.innerHTML='<span>DEMO QR<br>NOT PAYABLE</span>';
+    box.appendChild(mock);
+    caption.textContent='Preview only. Add a verified merchant UPI ID to generate a real payment QR.';
+    return;
+  }
+  if(typeof QRCode==='undefined'){
+    box.textContent='QR library could not load. Please check your internet connection.';
+    caption.textContent='The Open UPI App option may still work.';
+    return;
+  }
+  new QRCode(box,{text:upiLink,width:190,height:190,colorDark:'#172b4d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  caption.textContent='Scan with a UPI app and verify DJGST Travels and the amount before approving.';
+}
 function openUPIApp(){
-  const link=createUPILink();
+  const link=createUPILink(true);
   if(!link)return;
-  // Android will show an available UPI app or app chooser when supported.
+  // Opens Android's supported UPI app chooser where available.
   window.location.href=link;
 }
 function backToPaymentOptions(){currentStep=3;changeView(3);updateFooterButtons()}
@@ -237,13 +278,17 @@ function goToPaymentStage(){
   document.getElementById('globalFooter').classList.add('hidden');
   document.getElementById('upiAmount').textContent=(fBasePrice+aPrice+sPrice).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
   document.getElementById('upiReference').textContent=currentPaymentRef;
+  document.getElementById('qrPaymentPanel').classList.toggle('hidden',selectedPaymentMode!=='QR');
+  document.getElementById('appPaymentPanel').classList.toggle('hidden',selectedPaymentMode!=='APP');
+  renderPaymentQR();
 }
 function verifyAndLoad(){
   alert('Payment has NOT been verified. No ticket has been issued. DJGST must check the merchant payment account and connect a secure verification service before confirming a booking.');
 }
 function prepareData(){const route=validateRoute();if(!route)return;const name=document.getElementById('userNameInput').value.trim(),email=document.getElementById('userEmailInput').value.trim(),total=(fBasePrice+aPrice+sPrice).toLocaleString('en-IN'),ref='DEMO-'+Math.random().toString(36).slice(2,9).toUpperCase(),date=document.getElementById('travelDate').value;const from=route.from,to=route.to;document.getElementById('bpName').textContent=name;document.getElementById('bpFlight').textContent=fName;document.getElementById('bpSeats').textContent=selectedSeats.join(', ');document.getElementById('bpRoute').textContent=from[2]+' → '+to[2];document.getElementById('rName').textContent=name;document.getElementById('rEmail').textContent=email;document.getElementById('rT').textContent=ref;document.getElementById('rA').textContent='₹'+total+' (demo estimate)';document.getElementById('tlDate').textContent=date;document.getElementById('trackFrom').textContent=from[2]+' • '+from[1];document.getElementById('trackTo').textContent=to[2]+' • '+to[1]}
 function startFlightTracker(){document.getElementById('livePlane').style.left='45%'}
-function changeView(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active-section'));const target=id==='Loading'?'stepLoading':(id==='1_5'?'step1_5':`step${id}`);document.getElementById(target).classList.add('active-section');const footer=document.getElementById('globalFooter');footer.classList.toggle('hidden',['4','Loading','5','6'].includes(String(id)));if(String(id)==='6')startFlightTracker()}
+function changeView(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active-section'));const target=id==='Loading'?'stepLoading':(id==='1_5'?'step1_5':`step${id}`);document.getElementById(target).classList.add('active-section');const footer=document.getElementById('globalFooter');footer.classList.toggle('hidden',['3','4','Loading','5','6'].includes(String(id)));
+  if(String(id)==='3') document.getElementById('globalFooter').classList.add('hidden');if(String(id)==='6')startFlightTracker()}
 </script>
 <script type="module" src="firebase-config.js"></script>
 </body>
