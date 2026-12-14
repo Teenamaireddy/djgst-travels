@@ -123,20 +123,21 @@
   </div>
 
   <div id="step3" class="section">
-    <h2>Payment Method (Demo)</h2>
-    <div class="demo-note">Payment is not connected. Do not send money using this demonstration page. A verified payment gateway and server-side payment confirmation are required before accepting payments or issuing tickets.</div>
-    <div class="method-box" onclick="toggleUPI('p-sub','PhonePe')">📱 PhonePe (demo selection)</div><div id="p-sub" class="sub-menu"><button class="mode-btn active" onclick="setPayMode('QR',this)">QR Code</button><button class="mode-btn" onclick="setPayMode('Mob',this)">Mobile No</button></div>
-    <div class="method-box" onclick="toggleUPI('g-sub','Google Pay')">💳 Google Pay (demo selection)</div><div id="g-sub" class="sub-menu"><button class="mode-btn active" onclick="setPayMode('QR',this)">QR Code</button><button class="mode-btn" onclick="setPayMode('Mob',this)">Mobile No</button></div>
-    <div class="method-box" onclick="toggleUPI('paytm-sub','Paytm')">💰 Paytm (demo selection)</div><div id="paytm-sub" class="sub-menu"><button class="mode-btn active" onclick="setPayMode('QR',this)">QR Code</button><button class="mode-btn" onclick="setPayMode('Mob',this)">Mobile No</button></div>
-    <button class="btn-next" style="width:100%;margin-top:20px" onclick="goToPaymentStage()">Continue Demo</button>
+    <h2>UPI Payment</h2>
+    <p class="subtitle">Pay using any UPI app installed on your device.</p>
+    <div class="method-box" style="cursor:default">📲 UPI • PhonePe • Google Pay • Paytm • Other UPI apps</div>
+    <div class="demo-note">Your UPI app will show the merchant name and exact amount before you approve. Only pay after DJGST has a verified merchant UPI ID and an active merchant account. Flight details and fares on this page are still sample data.</div>
+    <button class="btn-next" style="width:100%;margin-top:20px" onclick="goToPaymentStage()">Continue to UPI Payment</button>
   </div>
 
   <div id="step4" class="section" style="text-align:center">
-    <div class="timer-box">Demo timer: <span id="timer">01:00</span></div>
-    <div id="qrV"><p>Demo payment amount: <strong>₹<span class="finalAmt"></span></strong></p><div class="qr-container"><img alt="Demo placeholder QR" src="https://placehold.co/200x200?text=DEMO+ONLY"></div></div>
-    <div id="mobV" class="hidden"><p>Selected demo option: <strong id="selectedAppName"></strong></p><input type="tel" placeholder="Mobile number (demo only)" disabled></div>
-    <div class="demo-note">This screen does not collect payment and cannot verify a transaction.</div>
-    <button class="btn-next" style="width:100%;margin-top:20px;background:var(--success)" onclick="verifyAndLoad()">Continue to Preview</button>
+    <h2>Complete UPI Payment</h2>
+    <p>Amount to pay</p>
+    <div style="font-size:2rem;font-weight:800;color:var(--primary);margin:12px 0">₹<span id="upiAmount">0</span></div>
+    <p style="font-size:.85rem;color:#667085">Payment reference: <strong id="upiReference"></strong></p>
+    <button class="btn-next" id="openUPIBtn" style="width:100%;margin-top:16px;background:#5f259f" onclick="openUPIApp()">Open UPI App</button>
+    <div class="demo-note" style="text-align:left">After the UPI app opens, check the merchant name and amount carefully. Approve only if both are correct. Returning to this page does NOT confirm payment. DJGST must verify the payment in the merchant account before any real ticket can be issued.</div>
+    <button class="btn-back" style="width:100%;margin-top:8px" onclick="backToPaymentOptions()">Back</button>
   </div>
 
   <div id="stepLoading" class="section" style="text-align:center"><h2>Preparing preview...</h2><p>Please wait.</p><div style="height:10px;background:#eee;border-radius:10px;overflow:hidden"><div id="pBar" style="height:100%;width:0;background:var(--primary)"></div></div><b id="loadPercent">0%</b></div>
@@ -163,10 +164,10 @@
 <script>
 /* Airport reference list: common commercial airports. Search by city, airport name or IATA code. */
 const airports = [
-["Rajiv Gandhi International Airport","Hyderabad","HYD","India"],["Indira Gandhi International Airport","New Delhi","DEL","India"],["Chhatrapati Shivaji Maharaj International Airport","Mumbai","BOM","India"],["Kempegowda International Airport","Bengaluru","BLR","India"],["Chennai International Airport","Chennai","MAA","India"],["Netaji Subhas Chandra Bose International Airport","Kolkata","CCU","India"],["Cochin International Airport","Kochi","COK","India"],["Goa Manohar International Airport","Mopa, Goa","GOX","India"],["Goa International Airport","Dabolim, Goa","GOI","India"],["Pune Airport","Pune","PNQ","India"],["Sardar Vallabhbhai Patel International Airport","Ahmedabad","AMD","India"],["Jaipur International Airport","Jaipur","JAI","India"],["Chaudhary Charan Singh International Airport","Lucknow","LKO","India"],["Lal Bahadur Shastri International Airport","Varanasi","VNS","India"],["Biju Patnaik International Airport","Bhubaneswar","BBI","India"],["Visakhapatnam International Airport","Visakhapatnam","VTZ","India"],["Vijayawada International Airport","Vijayawada","VGA","India"],["Rajahmundry Airport","Rajahmundry","RJA","India"],["Tirupati Airport","Tirupati","TIR","India"],["Sri Guru Ram Dass Jee International Airport","Amritsar","ATQ","India"],["Sri Guru Gobind Singh Ji Airport","Nanded","NDC","India"],["Coimbatore International Airport","Coimbatore","CJB","India"],["Calicut International Airport","Kozhikode","CCJ","India"],["Kannur International Airport","Kannur","CNN","India"],["Trivandrum International Airport","Thiruvananthapuram","TRV","India"],["Mangalore International Airport","Mangaluru","IXE","India"],["Dr. Babasaheb Ambedkar International Airport","Nagpur","NAG","India"],["Devi Ahilya Bai Holkar Airport","Indore","IDR","India"],["Jodhpur Airport","Jodhpur","JDH","India"],["Jammu Airport","Jammu","IXJ","India"],["Sheikh ul Alam International Airport","Srinagar","SXR","India"],["Bagdogra Airport","Bagdogra","IXB","India"],["Lokpriya Gopinath Bordoloi International Airport","Guwahati","GAU","India"],["Imphal International Airport","Imphal","IMF","India"],["Birsa Munda Airport","Ranchi","IXR","India"],["Gaya Airport","Gaya","GAY","India"],["Dabolim Airport","Goa","GOI","India"],["Port Blair Veer Savarkar International Airport","Port Blair","IXZ","India"],
+["Rajiv Gandhi International Airport","Hyderabad","HYD","India"],["Indira Gandhi International Airport","New Delhi","DEL","India"],["Chhatrapati Shivaji Maharaj International Airport","Mumbai","BOM","India"],["Kempegowda International Airport","Bengaluru","BLR","India"],["Chennai International Airport","Chennai","MAA","India"],["Netaji Subhas Chandra Bose International Airport","Kolkata","CCU","India"],["Cochin International Airport","Kochi","COK","India"],["Goa Manohar International Airport","Mopa, Goa","GOX","India"],["Goa International Airport","Dabolim, Goa","GOI","India"],["Pune Airport","Pune","PNQ","India"],["Sardar Vallabhbhai Patel International Airport","Ahmedabad","AMD","India"],["Jaipur International Airport","Jaipur","JAI","India"],["Chaudhary Charan Singh International Airport","Lucknow","LKO","India"],["Lal Bahadur Shastri International Airport","Varanasi","VNS","India"],["Biju Patnaik International Airport","Bhubaneswar","BBI","India"],["Visakhapatnam International Airport","Visakhapatnam","VTZ","India"],["Vijayawada International Airport","Vijayawada","VGA","India"],["Rajahmundry Airport","Rajahmundry","RJA","India"],["Tirupati Airport","Tirupati","TIR","India"],["Sri Guru Ram Dass Jee International Airport","Amritsar","ATQ","India"],["Sri Guru Gobind Singh Ji Airport","Nanded","NDC","India"],["Coimbatore International Airport","Coimbatore","CJB","India"],["Calicut International Airport","Kozhikode","CCJ","India"],["Kannur International Airport","Kannur","CNN","India"],["Trivandrum International Airport","Thiruvananthapuram","TRV","India"],["Mangalore International Airport","Mangaluru","IXE","India"],["Dr. Babasaheb Ambedkar International Airport","Nagpur","NAG","India"],["Devi Ahilya Bai Holkar Airport","Indore","IDR","India"],["Jodhpur Airport","Jodhpur","JDH","India"],["Jammu Airport","Jammu","IXJ","India"],["Sheikh ul Alam International Airport","Srinagar","SXR","India"],["Bagdogra Airport","Bagdogra","IXB","India"],["Lokpriya Gopinath Bordoloi International Airport","Guwahati","GAU","India"],["Imphal International Airport","Imphal","IMF","India"],["Birsa Munda Airport","Ranchi","IXR","India"],["Gaya Airport","Gaya","GAY","India"],["Port Blair Veer Savarkar International Airport","Port Blair","IXZ","India"],
 ["Dubai International Airport","Dubai","DXB","UAE"],["Al Maktoum International Airport","Dubai","DWC","UAE"],["Zayed International Airport","Abu Dhabi","AUH","UAE"],["Sharjah International Airport","Sharjah","SHJ","UAE"],["Hamad International Airport","Doha","DOH","Qatar"],["Kuwait International Airport","Kuwait City","KWI","Kuwait"],["King Khalid International Airport","Riyadh","RUH","Saudi Arabia"],["King Abdulaziz International Airport","Jeddah","JED","Saudi Arabia"],["Muscat International Airport","Muscat","MCT","Oman"],["Bahrain International Airport","Manama","BAH","Bahrain"],
 ["Singapore Changi Airport","Singapore","SIN","Singapore"],["Kuala Lumpur International Airport","Kuala Lumpur","KUL","Malaysia"],["Suvarnabhumi Airport","Bangkok","BKK","Thailand"],["Don Mueang International Airport","Bangkok","DMK","Thailand"],["Hong Kong International Airport","Hong Kong","HKG","Hong Kong"],["Hong Kong International Airport","Hong Kong","HKG","China"],["Noi Bai International Airport","Hanoi","HAN","Vietnam"],["Tan Son Nhat International Airport","Ho Chi Minh City","SGN","Vietnam"],["Soekarno-Hatta International Airport","Jakarta","CGK","Indonesia"],["Ngurah Rai International Airport","Bali","DPS","Indonesia"],["Ninoy Aquino International Airport","Manila","MNL","Philippines"],["Tokyo Haneda Airport","Tokyo","HND","Japan"],["Narita International Airport","Tokyo","NRT","Japan"],["Kansai International Airport","Osaka","KIX","Japan"],["Incheon International Airport","Seoul","ICN","South Korea"],["Taiwan Taoyuan International Airport","Taipei","TPE","Taiwan"],["Beijing Capital International Airport","Beijing","PEK","China"],["Shanghai Pudong International Airport","Shanghai","PVG","China"],["Tribhuvan International Airport","Kathmandu","KTM","Nepal"],["Bandaranaike International Airport","Colombo","CMB","Sri Lanka"],["Velana International Airport","Malé","MLE","Maldives"],["Dhaka Hazrat Shahjalal International Airport","Dhaka","DAC","Bangladesh"],
-["Heathrow Airport","London","LHR","United Kingdom"],["Gatwick Airport","London","LGW","United Kingdom"],["Manchester Airport","Manchester","MAN","United Kingdom"],["Charles de Gaulle Airport","Paris","CDG","France"],["Orly Airport","Paris","ORY","France"],["Frankfurt Airport","Frankfurt","FRA","Germany"],["Munich Airport","Munich","MUC","Germany"],["Amsterdam Airport Schiphol","Amsterdam","AMS","Netherlands"],["Adolfo Suárez Madrid-Barajas Airport","Madrid","MAD","Spain"],["Barcelona-El Prat Airport","Barcelona","BCN","Spain"],["Leonardo da Vinci–Fiumicino Airport","Rome","FCO","Italy"],["Zurich Airport","Zurich","ZRH","Switzerland"],["Istanbul Airport","Istanbul","IST","Türkiye"],["Hamad? (not applicable)","Doha","DOH","Qatar"],["Copenhagen Airport","Copenhagen","CPH","Denmark"],["Oslo Airport","Oslo","OSL","Norway"],["Stockholm Arlanda Airport","Stockholm","ARN","Sweden"],["Dublin Airport","Dublin","DUB","Ireland"],["Athens International Airport","Athens","ATH","Greece"],["Vienna International Airport","Vienna","VIE","Austria"],["Lisbon Airport","Lisbon","LIS","Portugal"],["Brussels Airport","Brussels","BRU","Belgium"],
+["Heathrow Airport","London","LHR","United Kingdom"],["Gatwick Airport","London","LGW","United Kingdom"],["Manchester Airport","Manchester","MAN","United Kingdom"],["Charles de Gaulle Airport","Paris","CDG","France"],["Orly Airport","Paris","ORY","France"],["Frankfurt Airport","Frankfurt","FRA","Germany"],["Munich Airport","Munich","MUC","Germany"],["Amsterdam Airport Schiphol","Amsterdam","AMS","Netherlands"],["Adolfo Suárez Madrid-Barajas Airport","Madrid","MAD","Spain"],["Barcelona-El Prat Airport","Barcelona","BCN","Spain"],["Leonardo da Vinci–Fiumicino Airport","Rome","FCO","Italy"],["Zurich Airport","Zurich","ZRH","Switzerland"],["Istanbul Airport","Istanbul","IST","Türkiye"],["Copenhagen Airport","Copenhagen","CPH","Denmark"],["Oslo Airport","Oslo","OSL","Norway"],["Stockholm Arlanda Airport","Stockholm","ARN","Sweden"],["Dublin Airport","Dublin","DUB","Ireland"],["Athens International Airport","Athens","ATH","Greece"],["Vienna International Airport","Vienna","VIE","Austria"],["Lisbon Airport","Lisbon","LIS","Portugal"],["Brussels Airport","Brussels","BRU","Belgium"],
 ["John F. Kennedy International Airport","New York","JFK","United States"],["Newark Liberty International Airport","Newark / New York","EWR","United States"],["Los Angeles International Airport","Los Angeles","LAX","United States"],["San Francisco International Airport","San Francisco","SFO","United States"],["Chicago O'Hare International Airport","Chicago","ORD","United States"],["Dallas Fort Worth International Airport","Dallas-Fort Worth","DFW","United States"],["Hartsfield-Jackson Atlanta International Airport","Atlanta","ATL","United States"],["Seattle-Tacoma International Airport","Seattle","SEA","United States"],["Miami International Airport","Miami","MIA","United States"],["Toronto Pearson International Airport","Toronto","YYZ","Canada"],["Vancouver International Airport","Vancouver","YVR","Canada"],["Montréal-Trudeau International Airport","Montreal","YUL","Canada"],["Mexico City International Airport","Mexico City","MEX","Mexico"],
 ["Sydney Kingsford Smith Airport","Sydney","SYD","Australia"],["Melbourne Airport","Melbourne","MEL","Australia"],["Brisbane Airport","Brisbane","BNE","Australia"],["Perth Airport","Perth","PER","Australia"],["Auckland Airport","Auckland","AKL","New Zealand"],["Christchurch Airport","Christchurch","CHC","New Zealand"],
 ["O.R. Tambo International Airport","Johannesburg","JNB","South Africa"],["Cape Town International Airport","Cape Town","CPT","South Africa"],["Cairo International Airport","Cairo","CAI","Egypt"],["Addis Ababa Bole International Airport","Addis Ababa","ADD","Ethiopia"],["Jomo Kenyatta International Airport","Nairobi","NBO","Kenya"],["Murtala Muhammed International Airport","Lagos","LOS","Nigeria"],["Mohammed V International Airport","Casablanca","CMN","Morocco"],["Marrakesh Menara Airport","Marrakech","RAK","Morocco"],["King Shaka International Airport","Durban","DUR","South Africa"],["Aéroport international Houari Boumédiène","Algiers","ALG","Algeria"],["Tunis-Carthage International Airport","Tunis","TUN","Tunisia"],["Kotoka International Airport","Accra","ACC","Ghana"],
@@ -179,20 +180,67 @@ function validateRoute(){const from=getAirport(document.getElementById('fromLoc'
 function swapAirports(){const f=document.getElementById('fromLoc'),t=document.getElementById('toLoc'),v=f.value;f.value=t.value;t.value=v}
 document.getElementById('travelDate').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 
-let currentStep=1,fBasePrice=0,aPrice=0,sPrice=0,fName='',pMode='QR',selectedApp='',timer=null,selectedSeats=[];
+let currentStep=1,fBasePrice=0,aPrice=0,sPrice=0,fName='',selectedSeats=[];
+let currentPaymentRef='';
+
+// Replace this placeholder with the verified DJGST merchant UPI ID before using payments.
+const PAYMENT_CONFIG={
+  merchantUPI:'YOUR_VERIFIED_MERCHANT_UPI_ID',
+  merchantName:'DJGST Travels'
+};
 function selectFlight(card,price,name){const n=Number(document.getElementById('seatInput').value);if(!Number.isInteger(n)||n<1||n>6)return alert('Choose between 1 and 6 seats.');if(!validateRoute())return;document.querySelectorAll('.flight-card').forEach(x=>x.classList.remove('selected-flight'));card.classList.add('selected-flight');fBasePrice=price*n;fName=name;updatePrice();initSeatMap()}
 function initSeatMap(){const map=document.getElementById('seatMap'),req=Number(document.getElementById('seatInput').value);document.getElementById('reqSeats').textContent=req;map.innerHTML='';selectedSeats=[];sPrice=0;updatePrice();for(let i=1;i<=48;i++){const seat=document.createElement('button');seat.type='button';seat.className='seat'+(i<=12?' extra-legroom':'');seat.textContent=i;if(Math.random()<.2){seat.classList.add('occupied');seat.disabled=true}seat.onclick=()=>toggleSeat(seat,i,i<=12?900:0);map.appendChild(seat)}}
 function toggleSeat(el,id,price){if(el.classList.contains('occupied'))return;const req=Number(document.getElementById('seatInput').value);if(el.classList.contains('selected-seat')){el.classList.remove('selected-seat');selectedSeats=selectedSeats.filter(x=>x!==id);sPrice-=price}else{if(selectedSeats.length>=req)return alert(`You can select only ${req} seats.`);el.classList.add('selected-seat');selectedSeats.push(id);sPrice+=price}updatePrice()}
 function toggleAmenity(card,price){card.classList.toggle('selected');aPrice+=card.classList.contains('selected')?price:-price;updatePrice()}
 function updatePrice(){document.getElementById('mainP').textContent='₹'+(fBasePrice+aPrice+sPrice).toLocaleString('en-IN')}
-function toggleUPI(id,app){selectedApp=app;document.getElementById('selectedAppName').textContent=app;document.querySelectorAll('.sub-menu').forEach(x=>x.style.display='none');document.getElementById(id).style.display='block'}
-function setPayMode(mode,btn){pMode=mode;btn.parentElement.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function createUPILink(){
+  const merchantUPI=PAYMENT_CONFIG.merchantUPI.trim();
+  if(!merchantUPI||merchantUPI==='YOUR_VERIFIED_MERCHANT_UPI_ID'){
+    alert('DJGST merchant UPI ID is not configured yet. Do not make a payment.');
+    return null;
+  }
+  if(!/^[A-Za-z0-9._-]{2,256}@[A-Za-z0-9.-]{2,64}$/.test(merchantUPI)){
+    alert('The DJGST merchant UPI ID format looks incorrect.');
+    return null;
+  }
+  const amount=fBasePrice+aPrice+sPrice;
+  if(!Number.isFinite(amount)||amount<=0){
+    alert('Please check the booking amount before paying.');
+    return null;
+  }
+  if(!currentPaymentRef){currentPaymentRef='DJGST'+Date.now();}
+  const params=new URLSearchParams({
+    pa:merchantUPI,
+    pn:PAYMENT_CONFIG.merchantName,
+    tr:currentPaymentRef,
+    tn:'DJGST Flight Booking',
+    am:amount.toFixed(2),
+    cu:'INR'
+  });
+  return 'upi://pay?'+params.toString();
+}
+function openUPIApp(){
+  const link=createUPILink();
+  if(!link)return;
+  // Android will show an available UPI app or app chooser when supported.
+  window.location.href=link;
+}
+function backToPaymentOptions(){currentStep=3;changeView(3);updateFooterButtons()}
 function navigateStep(){if(currentStep===1){if(!document.getElementById('userNameInput').value.trim())return alert('Enter passenger name.');const email=document.getElementById('userEmailInput').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return alert('Enter a valid email address.');if(!document.getElementById('travelDate').value)return alert('Select journey date.');if(!validateRoute())return;if(!fBasePrice)return alert('Select a sample flight.');currentStep=1.5;changeView('1_5')}else if(currentStep===1.5){if(selectedSeats.length<Number(document.getElementById('seatInput').value))return alert('Select all seats.');currentStep=2;changeView(2)}else if(currentStep===2){currentStep=3;changeView(3)}updateFooterButtons()}
 function goBack(){if(currentStep===1.5){currentStep=1;changeView(1)}else if(currentStep===2){currentStep=1.5;changeView('1_5')}else if(currentStep===3){currentStep=2;changeView(2)}updateFooterButtons()}
 function updateFooterButtons(){document.getElementById('backBtn').classList.toggle('hidden',currentStep===1)}
-function goToPaymentStage(){if(!selectedApp)return alert('Choose a demo payment option.');currentStep=4;changeView(4);document.getElementById('globalFooter').classList.add('hidden');document.querySelectorAll('.finalAmt').forEach(x=>x.textContent=(fBasePrice+aPrice+sPrice).toLocaleString('en-IN'));document.getElementById('qrV').classList.toggle('hidden',pMode!=='QR');document.getElementById('mobV').classList.toggle('hidden',pMode!=='Mob');startCountdown()}
-function startCountdown(){let sec=60;clearInterval(timer);timer=setInterval(()=>{sec--;document.getElementById('timer').textContent=`00:${String(sec).padStart(2,'0')}`;if(sec<=0){clearInterval(timer);alert('Demo session expired.');location.reload()}},1000)}
-function verifyAndLoad(){clearInterval(timer);changeView('Loading');let p=0;const bar=document.getElementById('pBar');const iv=setInterval(()=>{p+=5;document.getElementById('loadPercent').textContent=p+'%';bar.style.width=p+'%';if(p>=100){clearInterval(iv);prepareData();changeView(5)}},100)}
+function goToPaymentStage(){
+  if(!fBasePrice)return alert('Select a flight first.');
+  currentPaymentRef='DJGST'+Date.now();
+  currentStep=4;
+  changeView(4);
+  document.getElementById('globalFooter').classList.add('hidden');
+  document.getElementById('upiAmount').textContent=(fBasePrice+aPrice+sPrice).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('upiReference').textContent=currentPaymentRef;
+}
+function verifyAndLoad(){
+  alert('Payment has NOT been verified. No ticket has been issued. DJGST must check the merchant payment account and connect a secure verification service before confirming a booking.');
+}
 function prepareData(){const route=validateRoute();if(!route)return;const name=document.getElementById('userNameInput').value.trim(),email=document.getElementById('userEmailInput').value.trim(),total=(fBasePrice+aPrice+sPrice).toLocaleString('en-IN'),ref='DEMO-'+Math.random().toString(36).slice(2,9).toUpperCase(),date=document.getElementById('travelDate').value;const from=route.from,to=route.to;document.getElementById('bpName').textContent=name;document.getElementById('bpFlight').textContent=fName;document.getElementById('bpSeats').textContent=selectedSeats.join(', ');document.getElementById('bpRoute').textContent=from[2]+' → '+to[2];document.getElementById('rName').textContent=name;document.getElementById('rEmail').textContent=email;document.getElementById('rT').textContent=ref;document.getElementById('rA').textContent='₹'+total+' (demo estimate)';document.getElementById('tlDate').textContent=date;document.getElementById('trackFrom').textContent=from[2]+' • '+from[1];document.getElementById('trackTo').textContent=to[2]+' • '+to[1]}
 function startFlightTracker(){document.getElementById('livePlane').style.left='45%'}
 function changeView(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active-section'));const target=id==='Loading'?'stepLoading':(id==='1_5'?'step1_5':`step${id}`);document.getElementById(target).classList.add('active-section');const footer=document.getElementById('globalFooter');footer.classList.toggle('hidden',['4','Loading','5','6'].includes(String(id)));if(String(id)==='6')startFlightTracker()}
